@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="Weather.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <h1>Weather App</h1>
+      <button id="themeToggle" aria-label="Toggle theme">🌓</button>
+    </header>
+
+    <main class="app-main">
+      <form id="search-form" autocomplete="off" aria-label="City search">
+        <input id="city-input" name="city" type="text" placeholder="Enter city (e.g., Lagos)" required aria-required="true" />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <section id="weather" class="weather" aria-live="polite" aria-busy="false">
+        <div class="empty">
+          <p>Search a city to see the current weather.</p>
+        </div>
+
+        <article class="card current" id="current-card" hidden>
+          <div class="card-header">
+            <h2 id="location">—</h2>
+            <time id="observedAt" datetime=""></time>
+          </div>
+          <div class="card-body">
+            <img id="icon" alt="Weather icon" src="" width="96" height="96" />
+            <div class="temp-group">
+              <span id="temp" class="temp">—</span>
+              <span id="unit">°C</span>
+            </div>
+            <p id="description" class="desc">—</p>
+            <ul class="metrics">
+              <li><strong>Feels like:</strong> <span id="feelsLike">—</span>°</li>
+              <li><strong>Humidity:</strong> <span id="humidity">—</span>%</li>
+              <li><strong>Wind:</strong> <span id="wind">—</span> km/h</li>
+            </ul>
+          </div>
+        </article>
+
+        <div id="status" role="status" class="status" hidden></div>
+      </section>
+
+      <section id="forecast" class="forecast" hidden>
+        <h3>5-Day Forecast</h3>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Built by Mide ✨</small>
+    </footer>
+  </div>
+
+  <script src="Weather.js"></script>
+</body>
+</html>
